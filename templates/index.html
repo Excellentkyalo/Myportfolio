@@ -1,0 +1,749 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ my_name }} | Full-Stack Developer Portfolio</title>
+    <meta name="description" content="Professional portfolio of {{ my_name }} - Full-Stack Developer & Mobile App Expert">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- DevIcons for Programming Language Logos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+    
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbar" data-bs-offset="100">
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="navbar navbar-expand-lg fixed-top navbar-dark glass-nav">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                EMK<span class="text-white">.Dev</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#languages">Languages</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Work</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                    
+                    <!-- Admin Dashboard Link (Staff Only) -->
+                    {% if user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link text-warning" href="/admin/dashboard/" title="Admin Dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </a>
+                    </li>
+                    {% endif %}
+                    
+                    <!-- Theme Toggle -->
+                    <li class="nav-item ms-2">
+                        <button id="themeToggle" class="btn btn-outline-primary btn-sm rounded-circle" title="Toggle Dark/Light Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                    
+                    <!-- Hire Me Button -->
+                    <li class="nav-item ms-2">
+                        <a class="nav-link btn btn-primary px-4 text-white" href="#contact">Hire Me</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section d-flex align-items-center">
+        <div id="particles-js" class="position-absolute w-100 h-100"></div>
+        <div class="container position-relative z-2 text-center text-white">
+            <h4 class="text-primary mb-3" data-aos="fade-down">Hello, I'm</h4>
+            <h1 class="display-3 fw-bold mb-3" data-aos="zoom-in">{{ my_name }}</h1>
+            <h2 class="h3 mb-4 text-light opacity-75">
+                I am a <span class="typing-text text-warning fw-bold"></span>
+            </h2>
+            <div class="d-flex justify-content-center gap-3" data-aos="fade-up" data-aos-delay="200">
+                <a href="#projects" class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg">View Work</a>
+                <a href="#contact" class="btn btn-outline-light btn-lg rounded-pill px-5">Contact Me</a>
+            </div>
+            
+            <!-- Social Links -->
+            <div class="mt-5 social-icons" data-aos="fade-up" data-aos-delay="400">
+                {% if profile %}
+                    {% if profile.github_url %}
+                    <a href="{{ profile.github_url }}" target="_blank" class="text-white mx-2 fs-4">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    {% endif %}
+                    {% if profile.linkedin_url %}
+                    <a href="{{ profile.linkedin_url }}" target="_blank" class="text-white mx-2 fs-4">
+                        <i class="fab fa-linkedin"></i>
+                    </a>
+                    {% endif %}
+                    {% if profile.twitter_url %}
+                    <a href="{{ profile.twitter_url }}" target="_blank" class="text-white mx-2 fs-4">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    {% endif %}
+                {% else %}
+                    <a href="#" class="text-white mx-2 fs-4"><i class="fab fa-github"></i></a>
+                    <a href="#" class="text-white mx-2 fs-4"><i class="fab fa-linkedin"></i></a>
+                    <a href="#" class="text-white mx-2 fs-4"><i class="fab fa-twitter"></i></a>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-dark text-white">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    {% if profile and profile.profile_image %}
+                    <img src="{{ profile.profile_image.url }}" alt="{{ my_name }}" class="img-fluid rounded-4 shadow-lg border border-primary">
+                    {% else %}
+                    <img src="https://via.placeholder.com/500x500" alt="Profile" class="img-fluid rounded-4 shadow-lg border border-primary">
+                    {% endif %}
+                </div>
+                <div class="col-lg-6 mt-4 mt-lg-0" data-aos="fade-left">
+                    <h6 class="text-primary text-uppercase">About Me</h6>
+                    <h2 class="display-5 fw-bold mb-4">Building Digital Experiences That Matter</h2>
+                    {% if profile %}
+                    <p class="lead text-secondary">{{ profile.bio|default:"I am a Full-Stack Developer & Mobile App Expert based in Kenya." }}</p>
+                    <p class="text-secondary">With a passion for clean code and intuitive design, I help businesses transform their ideas into robust web and mobile applications.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary">{{ profile.years_experience|default:"5" }}+</h3>
+                            <p class="small text-secondary">Years Experience</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary">{{ profile.projects_completed|default:"50" }}+</h3>
+                            <p class="small text-secondary">Projects Completed</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary">{{ profile.clients_served|default:"30" }}+</h3>
+                            <p class="small text-secondary">Clients Served</p>
+                        </div>
+                    </div>
+                    
+                    {% if profile.cv_file %}
+                    <a href="{% url 'download_cv' %}" class="btn btn-outline-primary mt-3 rounded-pill">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                    {% endif %}
+                    {% else %}
+                    <p class="lead text-secondary">I am a Full-Stack Developer & Mobile App Expert based in Kenya.</p>
+                    <p class="text-secondary">With a passion for clean code and intuitive design, I help businesses transform their ideas into robust web and mobile applications.</p>
+                    
+                    <div class="row mt-4">
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary">5+</h3>
+                            <p class="small text-secondary">Years Experience</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary">50+</h3>
+                            <p class="small text-secondary">Projects Completed</p>
+                        </div>
+                        <div class="col-4">
+                            <h3 class="fw-bold text-primary">30+</h3>
+                            <p class="small text-secondary">Clients Served</p>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-outline-primary mt-3 rounded-pill">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-5 bg-black text-white">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h6 class="text-primary text-uppercase">My Expertise</h6>
+                <h2 class="fw-bold">Technical Skills</h2>
+            </div>
+            <div class="row g-4">
+                {% for skill in skills %}
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <div class="card bg-dark border-secondary h-100 p-4 hover-card">
+                        <div class="d-flex align-items-center mb-3">
+                            {% if skill.logo_url %}
+                            <img src="{{ skill.logo_url }}" alt="{{ skill.name }}" width="40" height="40" class="me-3">
+                            {% else %}
+                            <i class="fab {{ skill.icon }} fs-2 text-primary me-3"></i>
+                            {% endif %}
+                            <h5 class="mb-0">{{ skill.name }}</h5>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: {{ skill.percentage }}%"></div>
+                        </div>
+                        <small class="text-muted mt-2 d-block">{{ skill.get_category_display }}</small>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center text-muted">
+                    <p>Skills will appear here after you add them in the admin panel.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Programming Languages Section -->
+    <section id="languages" class="py-5 bg-dark text-white">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h6 class="text-primary text-uppercase">What I Offer</h6>
+                <h2 class="fw-bold">Programming Languages & Technologies</h2>
+                <p class="text-secondary mt-3">Full-Stack Web Development & Mobile App Development</p>
+            </div>
+            
+            <!-- Web Development -->
+            <div class="mb-5" data-aos="fade-up">
+                <h4 class="text-primary mb-4"><i class="fas fa-globe me-2"></i>Web Development</h4>
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-html5-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">HTML5</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-css3-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">CSS3</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-javascript-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">JavaScript</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-typescript-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">TypeScript</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-react-original colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">React</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-vuejs-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Vue.js</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-angularjs-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Angular</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-bootstrap-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Bootstrap</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-tailwindcss-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Tailwind</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-sass-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">SASS</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-jquery-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">jQuery</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-webpack-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Webpack</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Backend Development -->
+            <div class="mb-5" data-aos="fade-up" data-aos-delay="100">
+                <h4 class="text-primary mb-4"><i class="fas fa-server me-2"></i>Backend Development</h4>
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-python-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Python</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-django-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Django</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-flask-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Flask</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-nodejs-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Node.js</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-express-original colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Express</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-php-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">PHP</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-laravel-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Laravel</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-java-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Java</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-spring-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Spring</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-csharp-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">C#</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-dot-net-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">.NET</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-ruby-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Ruby</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Development -->
+            <div class="mb-5" data-aos="fade-up" data-aos-delay="200">
+                <h4 class="text-primary mb-4"><i class="fas fa-mobile-alt me-2"></i>Mobile App Development</h4>
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-android-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Android</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-swift-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Swift</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-kotlin-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Kotlin</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-flutter-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Flutter</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-react-native-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">React Native</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-xamarin-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Xamarin</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-ionic-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Ionic</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-cordova-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Cordova</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Database & Tools -->
+            <div class="mb-5" data-aos="fade-up" data-aos-delay="300">
+                <h4 class="text-primary mb-4"><i class="fas fa-database me-2"></i>Database & Tools</h4>
+                <div class="row g-4 text-center">
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-postgresql-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">PostgreSQL</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-mysql-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">MySQL</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-mongodb-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">MongoDB</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-redis-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Redis</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-sqlite-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">SQLite</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-git-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Git</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-github-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">GitHub</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-docker-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Docker</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-kubernetes-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Kubernetes</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-aws-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">AWS</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-heroku-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Heroku</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-2">
+                        <div class="language-card p-4 rounded-3">
+                            <i class="devicon-figma-plain colored fs-1 mb-3"></i>
+                            <h6 class="mb-0">Figma</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-5 bg-black text-white">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h6 class="text-primary text-uppercase">Portfolio</h6>
+                <h2 class="fw-bold">Recent Works</h2>
+            </div>
+            <div class="row g-4">
+                {% for project in projects %}
+                <div class="col-md-6 col-lg-4" data-aos="zoom-in">
+                    <div class="card bg-dark border-0 overflow-hidden project-card h-100">
+                        <div class="position-relative">
+                            <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+                            <div class="overlay d-flex align-items-center justify-content-center">
+                                <div class="text-center">
+                                    {% if project.live_link %}
+                                    <a href="{{ project.live_link }}" target="_blank" class="btn btn-primary rounded-circle m-2">
+                                        <i class="fas fa-link"></i>
+                                    </a>
+                                    {% endif %}
+                                    {% if project.github_link %}
+                                    <a href="{{ project.github_link }}" target="_blank" class="btn btn-outline-light rounded-circle m-2">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body p-4">
+                            <span class="badge bg-primary mb-2">{{ project.get_category_display }}</span>
+                            <h5 class="card-title fw-bold">{{ project.title }}</h5>
+                            <p class="card-text text-secondary small">{{ project.short_description|default:project.description|truncatewords:15 }}</p>
+                            <div class="mt-3">
+                                <small class="text-muted"><i class="fas fa-code"></i> {{ project.tech_stack|truncatechars:50 }}</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center text-muted">
+                    <p>Projects will appear here after you add them in the admin panel.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-5 bg-dark text-white">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h6 class="text-primary text-uppercase">Services</h6>
+                <h2 class="fw-bold">What I Offer</h2>
+            </div>
+            <div class="row g-4">
+                {% for service in services %}
+                <div class="col-lg-4" data-aos="flip-left">
+                    <div class="card bg-black border-secondary h-100 p-4 text-center service-card">
+                        <div class="display-4 text-primary mb-3">
+                            <i class="fas {{ service.icon }}"></i>
+                        </div>
+                        <h4 class="fw-bold">{{ service.name }}</h4>
+                        <h3 class="text-warning my-3">{{ service.price }}</h3>
+                        <p class="text-secondary flex-grow-1">{{ service.description|truncatewords:20 }}</p>
+                        {% if service.duration %}
+                        <small class="text-muted d-block mb-3"><i class="fas fa-clock"></i> {{ service.duration }}</small>
+                        {% endif %}
+                        <button class="btn btn-outline-primary w-100 mt-3" onclick="openPaymentModal('{{ service.name }}', '{{ service.price }}', {{ service.id }})">
+                            <i class="fas fa-mobile-alt"></i> Pay with M-Pesa
+                        </button>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center text-muted">
+                    <p>Services will appear here after you add them in the admin panel.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5 bg-black text-white">
+        <div class="container py-5">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h6 class="text-primary text-uppercase">Testimonials</h6>
+                <h2 class="fw-bold">Client Feedback</h2>
+            </div>
+            <div class="row g-4">
+                {% for testimonial in testimonials %}
+                <div class="col-md-4" data-aos="fade-up">
+                    <div class="card bg-dark border-secondary h-100 p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            {% if testimonial.client_image %}
+                            <img src="{{ testimonial.client_image.url }}" class="rounded-circle me-3" width="60" height="60" alt="{{ testimonial.client_name }}">
+                            {% else %}
+                            <div class="bg-primary rounded-circle me-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                                <span class="text-white fw-bold">{{ testimonial.client_name|first }}</span>
+                            </div>
+                            {% endif %}
+                            <div>
+                                <h6 class="mb-0">{{ testimonial.client_name }}</h6>
+                                <small class="text-muted">{{ testimonial.client_role }}{% if testimonial.client_company %} at {{ testimonial.client_company }}{% endif %}</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            {% for i in "12345"|make_list %}
+                                {% if forloop.counter <= testimonial.rating %}
+                                <i class="fas fa-star text-warning"></i>
+                                {% else %}
+                                <i class="far fa-star text-warning"></i>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <p class="text-secondary fst-italic">"{{ testimonial.testimonial_text|truncatewords:25 }}"</p>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="col-12 text-center text-muted">
+                    <p>Testimonials will appear here after you add them in the admin panel.</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-dark text-white">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up">
+                    <div class="card bg-black border-secondary p-5">
+                        <h2 class="text-center fw-bold mb-4">Get In Touch</h2>
+                        {% if profile %}
+                        <div class="text-center mb-4">
+                            <p class="text-secondary">
+                                <i class="fas fa-envelope me-2"></i> {{ profile.email|default:"email@example.com" }}
+                                <span class="mx-3">|</span>
+                                <i class="fas fa-phone me-2"></i> {{ profile.phone|default:"+254 700 000 000" }}
+                            </p>
+                        </div>
+                        {% endif %}
+                        <form id="contactForm">
+                            {% csrf_token %}
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" name="name" class="form-control bg-dark text-white border-secondary" placeholder="Your Name" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" name="email" class="form-control bg-dark text-white border-secondary" placeholder="Your Email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="tel" name="phone" class="form-control bg-dark text-white border-secondary" placeholder="Your Phone (Optional)">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="text" name="subject" class="form-control bg-dark text-white border-secondary" placeholder="Subject" required>
+                                </div>
+                                <div class="col-12">
+                                    <textarea name="message" class="form-control bg-dark text-white border-secondary" rows="5" placeholder="Your Message" required></textarea>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button type="submit" class="btn btn-primary btn-lg px-5 rounded-pill">
+                                        <i class="fas fa-paper-plane"></i> Send Message
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <div id="formResponse" class="mt-3 text-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-center py-4 text-secondary border-top border-secondary">
+        <div class="container">
+            <p class="mb-2">&copy; {% now "Y" %} {{ my_name }}. All Rights Reserved.</p>
+            <p class="small mb-0">Built with Django & Bootstrap</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal fade" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title">Complete Payment</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Pay for <strong id="payServiceName"></strong> (<span id="payServicePrice"></span>)</p>
+                    <div class="mb-3">
+                        <label class="form-label">M-Pesa Phone Number</label>
+                        <input type="tel" id="mpesaPhone" class="form-control bg-dark text-white border-secondary" placeholder="2547..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" id="clientName" class="form-control bg-dark text-white border-secondary" placeholder="Full Name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Your Email</label>
+                        <input type="email" id="clientEmail" class="form-control bg-dark text-white border-secondary" placeholder="email@example.com" required>
+                    </div>
+                    <div id="paymentResponse" class="mt-3"></div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="processPayment()">Pay Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

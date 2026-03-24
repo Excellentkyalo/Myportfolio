@@ -1,0 +1,233 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    /* ========================================
+       DARK THEME ADMIN OVERRIDES
+       ======================================== */
+    :root {
+        --admin-bg: #0f172a;
+        --admin-sidebar: #1e293b;
+        --admin-header: #1e293b;
+        --admin-text: #f1f5f9;
+        --admin-text-muted: #94a3b8;
+        --admin-border: #334155;
+        --admin-primary: #3b82f6;
+        --admin-success: #10b981;
+        --admin-warning: #f59e0b;
+        --admin-danger: #ef4444;
+    }
+    
+    /* Body Background */
+    body {
+        background-color: var(--admin-bg) !important;
+        color: var(--admin-text) !important;
+    }
+    
+    /* Header */
+    #header {
+        background: var(--admin-header) !important;
+        color: var(--admin-text) !important;
+        border-bottom: 1px solid var(--admin-border) !important;
+    }
+    
+    #header a {
+        color: var(--admin-primary) !important;
+    }
+    
+    #branding h1 {
+        color: var(--admin-text) !important;
+    }
+    
+    /* Breadcrumbs */
+    div.breadcrumbs {
+        background: var(--admin-sidebar) !important;
+        color: var(--admin-text-muted) !important;
+        border-bottom: 1px solid var(--admin-border) !important;
+    }
+    
+    div.breadcrumbs a {
+        color: var(--admin-primary) !important;
+    }
+    
+    /* Sidebar */
+    #nav-sidebar {
+        background: var(--admin-sidebar) !important;
+        border-right: 1px solid var(--admin-border) !important;
+    }
+    
+    #nav-sidebar .module h2,
+    #nav-sidebar .module caption {
+        color: var(--admin-text) !important;
+    }
+    
+    #nav-sidebar a {
+        color: var(--admin-text-muted) !important;
+    }
+    
+    #nav-sidebar a:hover {
+        color: var(--admin-primary) !important;
+    }
+    
+    /* Content */
+    #content {
+        background: var(--admin-bg) !important;
+        color: var(--admin-text) !important;
+    }
+    
+    /* Modules/Cards */
+    .module, .inline-group, .fieldset {
+        background: var(--admin-sidebar) !important;
+        border: 1px solid var(--admin-border) !important;
+    }
+    
+    .module h2, .module caption, .inline-group h2, fieldset legend {
+        color: var(--admin-text) !important;
+    }
+    
+    /* Tables */
+    table {
+        border-color: var(--admin-border) !important;
+    }
+    
+    table thead th {
+        background: var(--admin-header) !important;
+        color: var(--admin-text) !important;
+        border-color: var(--admin-border) !important;
+    }
+    
+    table tbody td {
+        color: var(--admin-text) !important;
+        border-color: var(--admin-border) !important;
+    }
+    
+    table tbody tr:hover {
+        background: rgba(59, 130, 246, 0.1) !important;
+    }
+    
+    /* Forms */
+    input, textarea, select {
+        background: var(--admin-bg) !important;
+        color: var(--admin-text) !important;
+        border: 1px solid var(--admin-border) !important;
+    }
+    
+    input:focus, textarea:focus, select:focus {
+        border-color: var(--admin-primary) !important;
+    }
+    
+    /* Buttons */
+    .button, input[type=submit], input[type=button], .submit-row input {
+        background: var(--admin-primary) !important;
+        color: white !important;
+        border: none !important;
+    }
+    
+    .button:hover, input[type=submit]:hover, input[type=button]:hover {
+        background: #2563eb !important;
+    }
+    
+    .button.default, input[type=submit].default {
+        background: var(--admin-success) !important;
+    }
+    
+    /* Links */
+    a {
+        color: var(--admin-primary) !important;
+    }
+    
+    a:hover {
+        color: #60a5fa !important;
+    }
+    
+    /* Messages */
+    .messagelist li {
+        background: var(--admin-sidebar) !important;
+        border-color: var(--admin-border) !important;
+    }
+    
+    .messagelist li.success {
+        background: rgba(16, 185, 129, 0.2) !important;
+        border-left-color: var(--admin-success) !important;
+    }
+    
+    .messagelist li.error {
+        background: rgba(239, 68, 68, 0.2) !important;
+        border-left-color: var(--admin-danger) !important;
+    }
+    
+    /* Pagination */
+    .paginator {
+        background: var(--admin-sidebar) !important;
+        border-color: var(--admin-border) !important;
+    }
+    
+    .paginator a, .paginator span {
+        color: var(--admin-text) !important;
+    }
+    
+    /* Footer */
+    #footer {
+        background: var(--admin-header) !important;
+        color: var(--admin-text-muted) !important;
+        border-top: 1px solid var(--admin-border) !important;
+    }
+    
+    /* Hide Django Branding */
+    #branding {
+        display: none !important;
+    }
+    
+    /* Custom Branding */
+    .custom-branding {
+        display: block !important;
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--admin-primary) !important;
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: var(--admin-bg);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: var(--admin-border);
+        border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--admin-primary);
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<!-- ✅ Custom Branding (No Django) -->
+<h1 id="site-name">
+    <a href="{% url 'admin:index' %}" class="custom-branding">
+        <i class="fas fa-rocket me-2"></i>EMK Portfolio Admin
+    </a>
+</h1>
+{% endblock %}
+
+{% block nav-global %}
+<!-- ✅ Add Dashboard Link in Header -->
+<a href="{% url 'admin_dashboard' %}" class="button" style="background: var(--admin-primary); color: white;">
+    <i class="fas fa-tachometer-alt me-1"></i> Dashboard
+</a>
+{% endblock %}
+
+{% block footer %}
+<!-- ✅ Custom Footer -->
+<div id="footer">
+    <p>&copy; 2024 Excellent Munene Kyalo. All Rights Reserved.</p>
+</div>
+{% endblock %}

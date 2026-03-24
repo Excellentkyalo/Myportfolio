@@ -1,0 +1,445 @@
+/* ========================================
+   THEME VARIABLES (Dark Mode Default)
+   ======================================== */
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #1a1a2e;
+    --bg-card: #0d0d0d;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0a0;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --primary-color: #0d6efd;
+    --warning-color: #ffc107;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+}
+
+/* Light Mode Variables */
+[data-theme="light"] {
+    --bg-primary: #f8f9fa;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+    --border-color: rgba(0, 0, 0, 0.1);
+    --primary-color: #0d6efd;
+    --warning-color: #ffc107;
+    --success-color: #198754;
+    --danger-color: #dc3545;
+}
+
+/* ========================================
+   GENERAL STYLES
+   ======================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========================================
+   GLASSMORPHISM NAVBAR
+   ======================================== */
+.glass-nav {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+[data-theme="light"] .glass-nav {
+    background: rgba(255, 255, 255, 0.9);
+}
+
+/* ========================================
+   HERO SECTION
+   ======================================== */
+.hero-section {
+    height: 100vh;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000000 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+[data-theme="light"] .hero-section {
+    background: radial-gradient(circle at center, #e8f4f8 0%, #f8f9fa 100%);
+}
+
+/* ========================================
+   PROJECT CARD HOVER EFFECT
+   ======================================== */
+.project-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(13, 110, 253, 0.3);
+}
+
+.project-card .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.project-card:hover .overlay {
+    opacity: 1;
+}
+
+.project-card img {
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover img {
+    transform: scale(1.1);
+}
+
+/* ========================================
+   SERVICE CARD GLOW EFFECT
+   ======================================== */
+.service-card {
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.service-card:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+    transform: translateY(-5px);
+}
+
+/* ========================================
+   HOVER CARD EFFECT
+   ======================================== */
+.hover-card {
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.hover-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+}
+
+/* ========================================
+   LANGUAGE CARDS
+   ======================================== */
+.language-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.language-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(13, 110, 253, 0.2);
+    border-color: var(--primary-color);
+}
+
+.language-card i {
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+}
+
+/* ========================================
+   SOCIAL ICONS ANIMATION
+   ======================================== */
+.social-icons a {
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color) !important;
+    transform: scale(1.2);
+}
+
+/* ========================================
+   CUSTOM SCROLLBAR
+   ======================================== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0a58ca;
+}
+
+/* ========================================
+   FORM CONTROLS
+   ======================================== */
+.form-control {
+    background-color: var(--bg-card) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+.form-control:focus {
+    background-color: var(--bg-secondary) !important;
+    border-color: var(--primary-color) !important;
+    color: var(--text-primary) !important;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--text-secondary);
+}
+
+/* ========================================
+   PARTICLE JS CONTAINER
+   ======================================== */
+#particles-js {
+    z-index: 1;
+}
+
+/* ========================================
+   SECTION PADDING
+   ======================================== */
+section {
+    padding-top: 80px;
+}
+
+/* ========================================
+   TYPING TEXT CURSOR
+   ======================================== */
+.typed-cursor {
+    color: var(--warning-color);
+}
+
+/* ========================================
+   BUTTON ANIMATIONS
+   ======================================== */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* ========================================
+   CARD IMAGE RESPONSIVE
+   ======================================== */
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* ========================================
+   TESTIMONIAL CARD
+   ======================================== */
+.testimonial-card {
+    background: linear-gradient(135deg, #1a1a2e 0%, #000000 100%);
+}
+
+[data-theme="light"] .testimonial-card {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+}
+
+/* ========================================
+   LOADING SPINNER
+   ======================================== */
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.2em;
+}
+
+/* ========================================
+   ALERT MESSAGES
+   ======================================== */
+.alert {
+    border-radius: 10px;
+}
+
+/* ========================================
+   MODAL CUSTOMIZATION
+   ======================================== */
+.modal-content {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-card);
+}
+
+.modal-header, .modal-footer {
+    border-color: var(--border-color);
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+    
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+    
+    .language-card {
+        padding: 1rem !important;
+    }
+    
+    .language-card i {
+        font-size: 2rem !important;
+    }
+}
+
+/* ========================================
+   ANIMATION KEYFRAMES
+   ======================================== */
+@keyframes blob {
+    0% { transform: translate(0px, 0px) scale(1); }
+    33% { transform: translate(30px, -50px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+    100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+    animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+    animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+    animation-delay: 4s;
+}
+
+/* ========================================
+   DARK/LIGHT MODE TOGGLE BUTTON
+   ======================================== */
+#themeToggle {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#themeToggle i {
+    transition: transform 0.3s ease;
+}
+
+#themeToggle:hover i {
+    transform: rotate(180deg);
+}
+
+/* ========================================
+   TEXT READABILITY IN BOTH MODES
+   ======================================== */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+p, span, small {
+    color: var(--text-secondary);
+}
+
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.text-warning {
+    color: var(--warning-color) !important;
+}
+
+.text-secondary {
+    color: var(--text-secondary) !important;
+}
+
+.text-white {
+    color: var(--text-primary) !important;
+}
+
+.text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* ========================================
+   CARD BACKGROUNDS
+   ======================================== */
+.card {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+}
+
+.bg-dark {
+    background-color: var(--bg-secondary) !important;
+}
+
+.bg-black {
+    background-color: var(--bg-primary) !important;
+}
+
+/* ========================================
+   BORDER COLORS
+   ======================================== */
+.border-secondary {
+    border-color: var(--border-color) !important;
+}
+
+/* ========================================
+   PROGRESS BARS
+   ======================================== */
+.progress {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] .progress {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   BADGES
+   ======================================== */
+.badge {
+    font-weight: 500;
+}
+
+/* ========================================
+   NAVIGATION LINKS
+   ======================================== */
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--text-primary);
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: var(--primary-color);
+}
+
+[data-theme="light"] .navbar-dark .navbar-nav .nav-link {
+    color: #212529;
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+footer {
+    background-color: var(--bg-primary);
+    border-color: var(--border-color) !important;
+}
